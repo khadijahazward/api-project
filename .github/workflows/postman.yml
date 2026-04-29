@@ -20,4 +20,4 @@ jobs:
         run: |
           postman collection run 30998139-0704497e-bb42-4800-b0a4-d0e41058966e \
             --env-var productId=1002 \
-            --env-var apiKey=0cf62cd75a52f1f09562cc94cef359ccdd5c277b
+            --env-var apiKey=${{ secrets.CLIENT_API_KEY }}
