@@ -1,0 +1,23 @@
+name: Automated API tests using Postman CLI
+
+on: push
+
+jobs:
+  automated-api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Postman CLI
+        run: |
+          curl -o- "https://dl-cli.pstmn.io/install/linux64.sh" | sh
+
+      - name: Login to Postman CLI
+        run: postman login --with-api-key ${{ secrets.POSTMAN_API_KEY }}
+
+      - name: Run API tests
+        run: |
+          postman collection run 30998139-0704497e-bb42-4800-b0a4-d0e41058966e \
+            --env-var productId=1002 \
+            --env-var apiKey=0cf62cd75a52f1f09562cc94cef359ccdd5c277b
